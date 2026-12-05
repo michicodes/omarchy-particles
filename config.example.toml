@@ -1,0 +1,122 @@
+# omarchy-particles configuration
+# Default location: ~/.config/omarchy-particles/config.toml
+# Every setting below can also be overridden on the command line (see `omarchy-particles --help`).
+
+[colors]
+# Primary particle & link color: "omarchy" follows the active Omarchy theme accent
+# (falling back to #29B7B3 outside Omarchy), or specify any #RRGGBB / #RGB hex color.
+primary = "omarchy"
+# Secondary particle & link color (#RRGGBB, #RGB, or "omarchy")
+secondary = "#F74F9E"
+# Fraction of particles using the secondary color (0.0 .. 1.0)
+secondary_share = 0.33333334
+# Optional multi-color palette; when non-empty, overrides primary/secondary for particle colors
+# palette = ["omarchy", "#F74F9E", "#7AA2F7"]
+# Background color (pitch black by default for OLED displays)
+background = "#000000"
+
+[particles]
+# Target particles per 800x1000 logical pixels (~484 on 2560x1080)
+density = 140.0
+# Optional fixed particle count per output (overrides density when set)
+# count = 500
+# Hard particle cap multiplier relative to target count (during bursts)
+cap_factor = 1.3
+# Base particle radius range in logical pixels (before depth scaling)
+size_min = 1.0
+size_max = 3.0
+# Depth distribution exponent: z = rand^depth_curve (0 = far, 1 = close; >1 biases toward far)
+depth_curve = 1.4
+# Size multiplier from far (z = 0) to close (z = 1)
+depth_size_min = 0.6
+depth_size_max = 1.5
+# Opacity range from far (z = 0) to close (z = 1)
+depth_alpha_min = 0.35
+depth_alpha_max = 0.95
+# Drift speed in logical pixels per 60 Hz frame (particles.js move.speed / 2)
+speed = 2.0
+# Parallax speed multiplier from far (z = 0) to close (z = 1)
+parallax_min = 0.6
+parallax_max = 1.2
+
+[links]
+# Draw connecting lines between nearby particles
+enabled = true
+# Maximum link distance in logical pixels
+distance = 150.0
+# Base opacity of links at distance 0 (fades linearly to 0 at max distance)
+opacity = 0.4
+# Upper clamp on link opacity
+max_opacity = 0.5
+# Link stroke width in logical pixels
+width = 1.0
+# Link coloring mode: "matching" (secondary only if both ends match), "blend", "primary", or "secondary"
+color_mode = "matching"
+
+[glow]
+# Soft radial glow around close and flashing particles
+enabled = true
+# Glow radius multiplier relative to particle radius
+scale = 3.2
+# Minimum depth z (0..1) that emits a persistent glow
+depth_threshold = 0.6
+# Base glow opacity
+intensity = 0.12
+# Extra glow opacity added with depth above depth_threshold
+depth_boost = 0.25
+# Upper clamp on glow opacity
+max_opacity = 0.5
+
+[lifecycle]
+# Set true to disable particle aging/burn-off (classic constant-population particles.js field)
+immortal = false
+# Particle lifetime range in seconds
+life_min = 25.0
+life_max = 50.0
+# Initial burst flash duration in seconds
+flash_duration = 0.5
+# Brightness overshoot added during flash (1.0 + flash_brightness at peak)
+flash_brightness = 0.8
+# Radius overshoot added during flash (1.0 + flash_scale at spawn)
+flash_scale = 0.7
+# Slow fade-out duration at end of life in seconds
+burn_off_duration = 18.0
+# Burn-off alpha falloff exponent (higher = faster initial fade)
+burn_off_curve = 1.6
+# Minimum radius multiplier reached at the end of burn-off
+burn_off_min_scale = 0.55
+
+[bursts]
+# Automatically spawn replacement bursts to keep the screen steadily populated
+auto_burst = true
+# Particles per automatic replacement burst
+min = 2
+max = 5
+# Timing randomness around the steady-state interval (0.3 => 0.7x .. 1.3x)
+jitter = 0.3
+# Spatial spread around burst center in logical pixels
+spread = 12.0
+# Initial velocity multiplier for newly burst particles
+kick = 1.8
+# Particles spawned per desktop click in background mode (0 disables click bursts)
+click = 6
+
+[behavior]
+# Frame-rate caps per mode (1 .. 240; both default to 60 fps)
+background_fps = 60
+screensaver_fps = 60
+# Pointer travel in logical pixels (Manhattan distance) required to dismiss screensaver
+dismiss_distance = 24.0
+# Startup grace period in ms before pointer motion can dismiss screensaver
+grace_ms = 250
+# Screensaver fade durations in milliseconds (OutCubic)
+fade_in_ms = 600
+fade_out_ms = 120
+# Command spawned on first input when launched with --lock
+lock_cmd = "omarchy-system-lock"
+# Maximum time in ms to keep the screensaver up after spawning lock_cmd
+lock_fallback_ms = 4000
+# Graphics backend: "auto", "vulkan", or "gl"
+backend = "auto"
+# GPU selection preference: "auto", "high-performance", or "low-power"
+gpu = "auto"

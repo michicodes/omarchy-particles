@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "particles.network",
+  "name": "Particle Network",
+  "version": "1.0.0",
+  "author": "omarchy-particles",
+  "description": "GPU-rendered animated particle network as a live desktop background and interactive screensaver.",
+  "kinds": ["service"],
+  "keepLoaded": true,
+  "entryPoints": { "service": "Service.qml" }
+}

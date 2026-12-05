@@ -1,0 +1,30 @@
+[package]
+name = "omarchy-particles"
+version = "0.1.0"
+edition = "2024"
+description = "GPU-rendered animated particle network for Wayland (Omarchy / Hyprland) as live wallpaper or screensaver"
+license = "MIT"
+readme = "README.md"
+
+[dependencies]
+anyhow = "1"
+bytemuck = { version = "1", features = ["derive"] }
+calloop = { version = "0.14", features = ["signals"] }
+clap = { version = "4", features = ["derive"] }
+env_logger = "0.11"
+fastrand = "2"
+log = "0.4"
+pollster = "0.4"
+raw-window-handle = "0.6"
+serde = { version = "1", features = ["derive"] }
+smithay-client-toolkit = { version = "0.21", features = ["calloop", "xkbcommon", "system"] }
+toml = "0.8"
+wayland-client = { version = "0.31", features = ["system"] }
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+wgpu = { version = "31", default-features = false, features = ["std", "vulkan", "gles", "wgsl"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = 3

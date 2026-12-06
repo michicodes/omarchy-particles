@@ -125,15 +125,29 @@ Item {
   }
 
   // Desktop background process (bottom layer, ~0% CPU when covered).
+  // Automatically restarts after a short backoff if it exits unexpectedly
+  // (e.g. compositor closing the layer surface on monitor scale/DPMS changes).
   Process {
     id: wallpaperProcess
     running: root.wallpaperOn && !root.restartingWallpaper
     command: [root.binary, "--mode", "background"]
+    onExited: {
+      if (root.wallpaperOn && !root.restartingWallpaper) {
+        root.restartingWallpaper = true
+        crashRestartTimer.restart()
+      }
+    }
   }
 
   Timer {
     id: reloadTimer
     interval: 150
+    onTriggered: root.restartingWallpaper = false
+  }
+
+  Timer {
+    id: crashRestartTimer
+    interval: 1000
     onTriggered: root.restartingWallpaper = false
   }
 
